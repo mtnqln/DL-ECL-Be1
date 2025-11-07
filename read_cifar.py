@@ -20,7 +20,7 @@ def read_cifar_batch(batch_path: str)->tuple[npt.NDArray[np.float32],npt.NDArray
 def read_cifar(data_folder: str)->tuple[npt.NDArray[np.float32],npt.NDArray[np.int64]]:
     batches:list[tuple[npt.NDArray[np.float32],npt.NDArray[np.int64]]]= []
     for i in range(1,6):
-        print(f"Index : {i}")
+        # print(f"Index : {i}")
         batch = read_cifar_batch(batch_path=data_folder+f"/data_batch_{i}")
         batches.append(batch)
     test_batch = read_cifar_batch(batch_path=data_folder+"/test_batch")

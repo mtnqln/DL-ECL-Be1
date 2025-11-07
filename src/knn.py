@@ -6,20 +6,21 @@
 from typing import Union
 import numpy as np
 from numpy import typing as npt
+import matplotlib.pyplot as plt
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
+from read_cifar import split_dataset,read_cifar
 
 def distance_matrix(Xtest:np.ndarray,Xtrain:np.ndarray)->np.ndarray:
     """
     Distance matrix using Euclidean distance : 
-    D[i,j]=∥Xtest[i]-Xtrain[j]∥2
+    D[i,j]2=∥Xtest[i]-Xtrain[j]∥2
 
     Using this : 
     ∥a-b∥2=∥a∥2+∥b∥2-2a⋅b
     """
-
-    Asquared = np.sum(Xtest.astype(np.float32)**2,axis=1).reshape(-1,1) # for addition dimension issues 
-    Bsquared = np.sum(Xtrain**2,axis=1).reshape(1,-1)
-    print("TEST  :",Xtest.shape)
-    print("TRAIN  :",Xtrain.shape)
+    Asquared = np.sum(Xtest.astype(np.float32)**2,axis=1).reshape(-1,1) # for broadcasting
+    Bsquared = np.sum(Xtrain.astype(np.float32)**2,axis=1).reshape(1,-1) # for broadcasting ( addition )
     AB = Xtest@Xtrain.T
     D2 = Asquared + Bsquared - 2*AB
     # To avoid floating point rounding issues
@@ -65,12 +66,9 @@ def evaluate_knn(dist_matrix:Union[np.ndarray,None],data_train:np.ndarray,labels
     print(f"For k={k}, knn accuracy on test dataset is : {accuracy}")
     return accuracy
 
-if __name__== "__main__":
-    import matplotlib.pyplot as plt
-    from matplotlib.axes import Axes
-    from matplotlib.figure import Figure
-    from read_cifar import split_dataset,read_cifar
 
+# To run in main : 
+def run_knn():
     data,labels = read_cifar("data/cifar-10-batches-py")
     data_train,labels_train,data_test,labels_test = split_dataset(data,labels,0.9)
     k_list = list(range(1,21))
@@ -92,3 +90,7 @@ if __name__== "__main__":
     ax.set_xlabel("Number of neighbor") # type: ignore
     ax.set_ylabel("Accuracy") # type: ignore
     fig.savefig("results/knn.png") # type: ignore
+
+if __name__ == "__main__":
+    run_knn()
+
