@@ -135,7 +135,7 @@ Optional :
 You can run tests using pytest by typing `pytest` in your shell from the root of the project. 
 All units tests are placed in `tests/unit/.`
 
-
+To render latex in markdown : 
 <script
   src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"
   type="text/javascript">
